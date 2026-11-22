@@ -1,0 +1,106 @@
+
+import csv
+from typing import TypedDict
+
+
+class Product(TypedDict):
+    id: int
+    title: str
+    description: str
+    category: str
+    price: int
+    stock: int
+    version: int
+
+
+def load_products(filename: str) -> list[Product]:
+    products: list[Product] = []
+
+    with open(filename, newline="") as file:
+        for row in csv.DictReader(file):
+            products.append({
+                "id": int(row["id"]),
+                "title": row["title"],
+                "description": row["description"],
+                "category": row["category"],
+                "price": int(row["price"]),
+                "stock": int(row["stock"]),
+                "version": int(row["version"]),
+            })
+
+    return products
+
+
+def linear_search(
+    products: list[Product],
+    max_price: int,
+    category: str = "Electronics/Laptops",
+) -> tuple[list[Product], int]:
+
+    results: list[Product] = []
+    operations = 0
+
+    for product in products:
+        operations += 1
+
+        if (
+            product["category"] == category
+            and product["price"] <= max_price
+            and product["stock"] > 0
+        ):
+            results.append(product)
+
+    return results, operations
+
+
+
+def sequential_access(products: list[Product]) -> int:
+    """Sum product prices in sequential order."""
+    total = 0
+
+    for product in products:
+        total += product["price"]
+
+    return total
+
+
+def indirect_access(
+    products: list[Product],
+    indices: list[int],
+) -> int:
+    """Sum product prices using shuffled indices."""
+    total = 0
+
+    for index in indices:
+        total += products[index]["price"]
+
+    return total
+
+
+
+
+class DynamicBuffer:
+    def __init__(self):
+        self.capacity = 1
+        self.data = [None] * self.capacity
+        self.size = 0
+        self.total_copies = 0
+
+    def append(self, item):
+        copies = 0
+
+        if self.size == self.capacity:
+            self.capacity *= 2
+            new_data = [None] * self.capacity
+
+            for i in range(self.size):
+                new_data[i] = self.data[i]
+                copies += 1
+
+            self.data = new_data
+
+        self.data[self.size] = item
+        self.size += 1
+        self.total_copies += copies
+
+        return copies
