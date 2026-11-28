@@ -21,7 +21,8 @@ from algorithms import (
     build_category_index,
     indexed_search,
 )
-
+from batch_benchmark import percentile, generate_queries
+from optimization import generate_products
 
 
 
@@ -307,6 +308,111 @@ class TestIndexedSearch(unittest.TestCase):
                 baseline_operations,
             )
 
+
+class TestBatchSearch(unittest.TestCase):
+
+    def test_percentile(self):
+
+        values = [1.0, 2.0, 3.0, 4.0, 5.0]
+
+        self.assertEqual(
+            percentile(values, 0.95),
+            5.0,
+        )
+
+        self.assertEqual(
+            percentile(values, 0.50),
+            3.0,
+        )
+
+    def test_empty_percentile(self):
+
+        self.assertEqual(
+            percentile([], 0.95),
+            0.0,
+        )
+
+    def test_query_generation(self):
+
+        queries = generate_queries(100)
+
+        self.assertEqual(len(queries), 100)
+
+        self.assertEqual(
+            queries,
+            generate_queries(100),
+        )
+
+        for category, max_price in queries:
+
+            self.assertTrue(category)
+
+            self.assertGreaterEqual(max_price, 10000)
+
+            self.assertLessEqual(max_price, 100000)
+
+    def test_batch_correctness(self):
+
+        products = generate_products(1000)
+
+        index = build_category_index(products)
+
+        queries = generate_queries(100)
+
+        for category, max_price in queries:
+
+            expected, _ = linear_search(
+                products,
+                max_price,
+                category,
+            )
+
+            actual, _ = indexed_search(
+                index,
+                max_price,
+                category,
+            )
+
+            self.assertEqual(actual, expected)
+
+    def test_batch_operation_reduction(self):
+
+        products = generate_products(1000)
+
+        index = build_category_index(products)
+
+        queries = generate_queries(100)
+
+        baseline_operations = 0
+        optimized_operations = 0
+
+        for category, max_price in queries:
+
+            _, baseline_count = linear_search(
+                products,
+                max_price,
+                category,
+            )
+
+            _, optimized_count = indexed_search(
+                index,
+                max_price,
+                category,
+            )
+
+            baseline_operations += baseline_count
+
+            optimized_operations += optimized_count
+
+        self.assertEqual(
+            baseline_operations,
+            100000,
+        )
+
+        self.assertLess(
+            optimized_operations,
+            baseline_operations,
+        )
 
 
 

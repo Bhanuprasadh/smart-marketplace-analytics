@@ -5,10 +5,19 @@ from pathlib import Path
 
 import streamlit as st
 
-from algorithms import load_products, linear_search
+from algorithms import (
+    Product,
+    load_products,
+    linear_search,
+    build_category_index,
+    indexed_search,
+)
 
 
-# Page configuration
+# ============================================================
+# PAGE CONFIGURATION
+# ============================================================
+
 st.set_page_config(
     page_title="Smart Marketplace",
     page_icon="🛒",
@@ -16,16 +25,79 @@ st.set_page_config(
 )
 
 st.title("Smart Marketplace")
-st.caption("Search & Analytics | Module 1")
+st.caption(
+    "Search & Analytics | Module 1 — Algorithm Engineering"
+)
 
 
-# Load products
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
+BASE_DIR = Path(__file__).resolve().parent
+
+DATA_DIR = BASE_DIR / "data"
+RESULTS_DIR = BASE_DIR / "results"
+
+
+# ============================================================
+# REUSABLE FUNCTIONS
+# ============================================================
+
 @st.cache_data
-def get_products(size: int):
-    return load_products(f"data/products_{size}.csv")
+def get_catalogue(
+    file_path: str,
+    modified_ns: int,
+) -> tuple[list[Product], dict[str, list[Product]]]:
+
+    products = load_products(file_path)
+
+    index = build_category_index(products)
+
+    return products, index
 
 
-# Sidebar filters
+def load_experiment(
+    filename: str,
+    integer_fields: set[str],
+    boolean_fields: set[str] | None = None,
+) -> list[dict[str, int | float | bool]]:
+
+    file_path = RESULTS_DIR / filename
+
+    if not file_path.exists():
+        return []
+
+    boolean_fields = boolean_fields or set()
+
+    rows: list[dict[str, int | float | bool]] = []
+
+    with file_path.open(newline="") as file:
+
+        for row in csv.DictReader(file):
+
+            converted: dict[str, int | float | bool] = {}
+
+            for key, value in row.items():
+
+                if key in boolean_fields:
+                    converted[key] = value.lower() == "true"
+
+                elif key in integer_fields:
+                    converted[key] = int(value)
+
+                else:
+                    converted[key] = float(value)
+
+            rows.append(converted)
+
+    return rows
+
+
+# ============================================================
+# SIDEBAR
+# ============================================================
+
 st.sidebar.header("Search Filters")
 
 size = st.sidebar.selectbox(
@@ -34,12 +106,36 @@ size = st.sidebar.selectbox(
     index=1,
 )
 
-products = get_products(size)
+catalogue_path = DATA_DIR / f"products_{size}.csv"
+
+if not catalogue_path.exists():
+
+    st.error(
+        "Catalogue not found. "
+        "Run generate_data.py first."
+    )
+
+    st.stop()
+
+
+products, category_index = get_catalogue(
+    str(catalogue_path),
+    catalogue_path.stat().st_mtime_ns,
+)
+
+
+if not products:
+
+    st.warning("The selected catalogue is empty.")
+
+    st.stop()
+
 
 category = st.sidebar.selectbox(
     "Category",
-    sorted({p["category"] for p in products}),
+    sorted(category_index.keys()),
 )
+
 
 max_price = st.sidebar.slider(
     "Maximum Price (₹)",
@@ -50,310 +146,849 @@ max_price = st.sidebar.slider(
 )
 
 
-# Linear search
-start = time.perf_counter()
-
-results, operations = linear_search(
-    products, max_price, category
-)
-
-elapsed_ms = (time.perf_counter() - start) * 1000
-
-
-# Dashboard metrics
-col1, col2, col3, col4 = st.columns(4)
-
-col1.metric("Total Products", len(products))
-col2.metric("Matching Products", len(results))
-col3.metric("Search Time", f"{elapsed_ms:.4f} ms")
-col4.metric("Operations", operations)
-
-
-# Search results
-st.subheader("Product Search Results")
-
-st.dataframe(
-    results,
-    width="stretch",
-    hide_index=True,
+search_algorithm = st.sidebar.selectbox(
+    "Search Algorithm",
+    [
+        "Indexed Search",
+        "Linear Search",
+    ],
 )
 
 
-# Catalogue analytics
-st.subheader("Catalogue Analytics")
+st.sidebar.divider()
 
-left, right = st.columns(2)
+st.sidebar.header("Project Information")
 
-with left:
-    st.write("Products by Category")
+st.sidebar.write("Module 1")
+st.sidebar.caption(
+    "Algorithm Engineering & Hardware-Aware Analysis"
+)
 
-    counts = {}
-
-    for product in products:
-        name = product["category"]
-        counts[name] = counts.get(name, 0) + 1
-
-    st.bar_chart(counts)
-
-with right:
-    st.write("Inventory Summary")
-
-    in_stock = sum(p["stock"] > 0 for p in products)
-
-    st.metric("In-stock Listings", in_stock)
-    st.metric(
-        "Out-of-stock Listings",
-        len(products) - in_stock
-    )
+st.sidebar.write("Storage: CSV")
+st.sidebar.write("Execution: Local CPU")
+st.sidebar.write("Language: Python")
 
 
-# Algorithm details
-with st.expander("Algorithm Engineering Details"):
-    st.write("Algorithm: Linear Search")
-    st.write("Time Complexity: O(n)")
-    st.write("Auxiliary Space: O(1), excluding results")
-    st.write(f"Records Examined: {operations}")
-    st.write("Computational Model: RAM")
+# ============================================================
+# SEARCH ENGINE
+# ============================================================
 
+start = time.perf_counter_ns()
 
-# Hardware benchmark
-st.divider()
-st.subheader("Hardware Performance Experiment")
+if search_algorithm == "Indexed Search":
 
-benchmark_file = Path("results/hardware_benchmark.csv")
-
-if benchmark_file.exists():
-
-    with open(benchmark_file, newline="") as file:
-        benchmark_results = list(csv.DictReader(file))
-
-    for row in benchmark_results:
-        row["size"] = int(row["size"])
-        row["sequential_ms"] = float(row["sequential_ms"])
-        row["indirect_ms"] = float(row["indirect_ms"])
-        row["ratio"] = float(row["ratio"])
-
-    st.dataframe(
-        benchmark_results,
-        width="stretch",
-        hide_index=True,
-    )
-
-    st.line_chart(
-        benchmark_results,
-        x="size",
-        y=["sequential_ms", "indirect_ms"],
-    )
-
-    st.caption(
-        "Lower execution time is better. "
-        "Results are measured locally using Python."
+    results, operations = indexed_search(
+        category_index,
+        max_price,
+        category,
     )
 
 else:
-    st.info(
-        "Run 'uv run python benchmark.py' "
-        "to generate performance results."
+
+    results, operations = linear_search(
+        products,
+        max_price,
+        category,
     )
 
+elapsed_ms = (
+    time.perf_counter_ns() - start
+) / 1_000_000
 
 
-
-st.divider()
-st.subheader("Amortised Analysis — Dynamic Buffer")
-
-amortized_file = Path("results/amortized.csv")
-
-if amortized_file.exists():
-    with open(amortized_file, newline="") as f:
-        amortized_results = list(csv.DictReader(f))
-
-    for row in amortized_results:
-        for key in row:
-            row[key] = int(row[key])
-
-    st.dataframe(
-        amortized_results,
-        width="stretch",
-        hide_index=True,
-    )
-
-    st.line_chart(
-        amortized_results,
-        x="append",
-        y=["size", "capacity"],
-    )
-
-    st.bar_chart(
-        amortized_results,
-        x="append",
-        y="copies",
-    )
-else:
-    st.info("Run amortized.py to generate buffer results.")
+operation_reduction = (
+    1 - operations / len(products)
+) * 100
 
 
-st.divider()
-st.subheader("Expected Complexity — Fingerprints")
+# ============================================================
+# DASHBOARD METRICS
+# ============================================================
 
-fingerprint_file = Path("results/fingerprints.csv")
+col1, col2, col3, col4, col5 = st.columns(5)
 
-if fingerprint_file.exists():
+col1.metric(
+    "Total Products",
+    f"{len(products):,}",
+)
 
-    with fingerprint_file.open(newline="") as file:
-        fingerprint_results = [
-            {
-                key: float(value)
-                if key in ["naive_ms", "hash_ms", "speedup"]
-                else int(value)
-                for key, value in row.items()
-            }
-            for row in csv.DictReader(file)
-        ]
+col2.metric(
+    "Matching Products",
+    f"{len(results):,}",
+)
 
-    selected_size = st.selectbox(
-        "Fingerprint experiment dataset size",
-        [20, 1000, 5000],
-        index=2,
-    )
+col3.metric(
+    "Search Time",
+    f"{elapsed_ms:.4f} ms",
+)
 
-    selected_results = [
-        row
-        for row in fingerprint_results
-        if row["size"] == selected_size
+col4.metric(
+    "Records Examined",
+    f"{operations:,}",
+)
+
+col5.metric(
+    "Operation Reduction",
+    f"{operation_reduction:.2f}%",
+)
+
+st.caption(
+    "Search latency excludes catalogue loading "
+    "and index construction."
+)
+
+
+# ============================================================
+# DASHBOARD NAVIGATION
+# ============================================================
+
+(
+    marketplace_tab,
+    hardware_tab,
+    amortized_tab,
+    fingerprint_tab,
+    optimization_tab,
+    batch_tab,
+) = st.tabs(
+    [
+        "Marketplace",
+        "Hardware",
+        "Amortised Analysis",
+        "Fingerprints",
+        "Optimisation",
+        "Batch Performance",
     ]
-
-    st.dataframe(
-        selected_results,
-        width="stretch",
-        hide_index=True,
-    )
-
-    st.markdown("#### Fingerprint Width vs Collisions")
-
-    st.bar_chart(
-        selected_results,
-        x="bits",
-        y="collisions",
-    )
-
-    st.markdown("#### Execution Time Comparison")
-
-    st.line_chart(
-        selected_results,
-        x="bits",
-        y=["naive_ms", "hash_ms"],
-    )
-
-    st.markdown("#### Algorithm Speedup")
-
-    st.bar_chart(
-        selected_results,
-        x="bits",
-        y="speedup",
-    )
-
-else:
-    st.info(
-        "Run fingerprints.py to generate experiment results."
-    )
+)
 
 
+# ============================================================
+# SESSION 1 — MARKETPLACE SEARCH
+# ============================================================
 
-st.divider()
-st.subheader("Profiling-Driven Search Optimisation")
+with marketplace_tab:
 
-optimization_file = Path("results/optimization.csv")
+    st.subheader("Product Search Results")
 
-if optimization_file.exists():
+    if results:
 
-    with optimization_file.open(newline="") as file:
+        st.dataframe(
+            results,
+            width="stretch",
+            hide_index=True,
+        )
 
-        optimization_results = [
+    else:
+
+        st.info(
+            "No products match the selected filters."
+        )
+
+    st.divider()
+
+    st.subheader("Catalogue Analytics")
+
+    left, right = st.columns(2)
+
+    with left:
+
+        st.markdown("#### Products by Category")
+
+        category_counts = [
             {
-                key: float(value)
-                if key in [
-                    "baseline_ms",
-                    "optimized_ms",
-                    "index_build_ms",
-                    "speedup",
-                    "operation_reduction",
-                ]
-                else int(value)
-                for key, value in row.items()
+                "category": name,
+                "products": len(items),
             }
-            for row in csv.DictReader(file)
+            for name, items in category_index.items()
         ]
 
-    selected = optimization_results[-1]
+        st.bar_chart(
+            category_counts,
+            x="category",
+            y="products",
+        )
 
-    col1, col2, col3, col4 = st.columns(4)
+    with right:
 
-    col1.metric(
-        "Catalogue Size",
-        f"{selected['size']:,}",
+        st.markdown("#### Inventory Summary")
+
+        in_stock = sum(
+            product["stock"] > 0
+            for product in products
+        )
+
+        total_stock = sum(
+            product["stock"]
+            for product in products
+        )
+
+        st.metric(
+            "In-stock Listings",
+            in_stock,
+        )
+
+        st.metric(
+            "Out-of-stock Listings",
+            len(products) - in_stock,
+        )
+
+        st.metric(
+            "Total Inventory Units",
+            f"{total_stock:,}",
+        )
+
+    st.divider()
+
+    with st.expander(
+        "Algorithm Engineering Details",
+        expanded=True,
+    ):
+
+        st.write(
+            "Selected Algorithm:",
+            search_algorithm,
+        )
+
+        if search_algorithm == "Indexed Search":
+
+            st.write(
+                "Expected Query Complexity: O(1 + k)"
+            )
+
+            st.write(
+                "Worst-case Query Complexity: O(n)"
+            )
+
+            st.write(
+                "Index Construction: Expected O(n)"
+            )
+
+            st.write(
+                "Index Storage: O(n)"
+            )
+
+            st.caption(
+                "k represents the number of products "
+                "in the selected category."
+            )
+
+        else:
+
+            st.write(
+                "Time Complexity: O(n)"
+            )
+
+            st.write(
+                "Auxiliary Space: O(1), "
+                "excluding results"
+            )
+
+        st.write(
+            "Records Examined:",
+            operations,
+        )
+
+        st.write(
+            "Matching Products:",
+            len(results),
+        )
+
+        st.write(
+            "Computational Model: RAM"
+        )
+
+        st.write(
+            "Operation Reduction:",
+            f"{operation_reduction:.2f}%",
+        )
+
+
+# ============================================================
+# SESSION 2 — HARDWARE-AWARE ANALYSIS
+# ============================================================
+
+with hardware_tab:
+
+    st.header("Hardware Performance Experiment")
+
+    benchmark_results = load_experiment(
+        "hardware_benchmark.csv",
+        integer_fields={"size"},
     )
 
-    col2.metric(
-        "Search Speedup",
-        f"{selected['speedup']}x",
+    if benchmark_results:
+
+        largest = benchmark_results[-1]
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Largest Dataset",
+            f"{largest['size']:,}",
+        )
+
+        col2.metric(
+            "Sequential Access",
+            f"{largest['sequential_ms']:.4f} ms",
+        )
+
+        col3.metric(
+            "Indirect / Sequential Ratio",
+            f"{largest['ratio']:.2f}x",
+        )
+
+        st.dataframe(
+            benchmark_results,
+            width="stretch",
+            hide_index=True,
+        )
+
+        st.markdown(
+            "#### Sequential vs Indirect Access"
+        )
+
+        st.line_chart(
+            benchmark_results,
+            x="size",
+            y=[
+                "sequential_ms",
+                "indirect_ms",
+            ],
+        )
+
+        st.markdown("#### Access Time Ratio")
+
+        st.bar_chart(
+            benchmark_results,
+            x="size",
+            y="ratio",
+        )
+
+        st.caption(
+            "Both access patterns have O(n) complexity. "
+            "Observed differences include memory locality "
+            "and Python runtime overhead."
+        )
+
+    else:
+
+        st.info(
+            "Run 'uv run python benchmark.py' "
+            "to generate hardware benchmark results."
+        )
+
+
+# ============================================================
+# SESSION 3 — AMORTISED ANALYSIS
+# ============================================================
+
+with amortized_tab:
+
+    st.header("Amortised Analysis — Dynamic Buffer")
+
+    amortized_results = load_experiment(
+        "amortized.csv",
+        integer_fields={
+            "append",
+            "size",
+            "capacity",
+            "copies",
+            "total_copies",
+            "actual_cost",
+        },
     )
 
-    col3.metric(
-        "Operation Reduction",
-        f"{selected['operation_reduction']}%",
+    if amortized_results:
+
+        final = amortized_results[-1]
+
+        total_cost = sum(
+            row["actual_cost"]
+            for row in amortized_results
+        )
+
+        average_cost = (
+            total_cost / len(amortized_results)
+        )
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric(
+            "Total Appends",
+            len(amortized_results),
+        )
+
+        col2.metric(
+            "Final Capacity",
+            final["capacity"],
+        )
+
+        col3.metric(
+            "Total Copies",
+            final["total_copies"],
+        )
+
+        col4.metric(
+            "Average Operation Cost",
+            f"{average_cost:.4f}",
+        )
+
+        st.dataframe(
+            amortized_results,
+            width="stretch",
+            hide_index=True,
+        )
+
+        st.markdown("#### Buffer Growth")
+
+        st.line_chart(
+            amortized_results,
+            x="append",
+            y=[
+                "size",
+                "capacity",
+            ],
+        )
+
+        st.markdown("#### Resize Copy Operations")
+
+        st.bar_chart(
+            amortized_results,
+            x="append",
+            y="copies",
+        )
+
+        st.markdown("#### Actual Cost per Append")
+
+        st.bar_chart(
+            amortized_results,
+            x="append",
+            y="actual_cost",
+        )
+
+        st.caption(
+            "Capacity doubling provides amortised O(1) "
+            "append complexity, despite occasional O(n) "
+            "resize operations."
+        )
+
+    else:
+
+        st.info(
+            "Run 'uv run python amortized.py' "
+            "to generate buffer results."
+        )
+
+
+# ============================================================
+# SESSION 4 — EXPECTED COMPLEXITY AND FINGERPRINTS
+# ============================================================
+
+with fingerprint_tab:
+
+    st.header("Expected Complexity — Fingerprints")
+
+    fingerprint_results = load_experiment(
+        "fingerprints.csv",
+        integer_fields={
+            "size",
+            "bits",
+            "duplicates",
+            "collisions",
+            "naive_comparisons",
+            "hash_comparisons",
+        },
     )
 
-    col4.metric(
-        "Break-even Queries",
-        selected["break_even_queries"]
-        if selected["break_even_queries"] >= 0
-        else "N/A",
-    )
+    if fingerprint_results:
 
-    st.dataframe(
-        optimization_results,
-        width="stretch",
-        hide_index=True,
-    )
+        available_sizes = sorted(
+            {
+                int(row["size"])
+                for row in fingerprint_results
+            }
+        )
 
-    st.markdown("#### Search Latency Comparison")
+        selected_size = st.selectbox(
+            "Fingerprint Experiment Dataset Size",
+            available_sizes,
+            index=len(available_sizes) - 1,
+        )
 
-    st.line_chart(
-        optimization_results,
-        x="size",
-        y=["baseline_ms", "optimized_ms"],
-    )
+        selected_results = [
+            row
+            for row in fingerprint_results
+            if row["size"] == selected_size
+        ]
 
-    st.markdown("#### Operation Count Comparison")
+        best = max(
+            selected_results,
+            key=lambda row: row["speedup"],
+        )
 
-    st.bar_chart(
-        optimization_results,
-        x="size",
-        y=[
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Duplicate Pairs",
+            f"{best['duplicates']:,}",
+        )
+
+        col2.metric(
+            "Maximum Observed Speedup",
+            f"{best['speedup']:.2f}x",
+        )
+
+        col3.metric(
+            "Fastest Fingerprint Width",
+            f"{best['bits']} bits",
+        )
+
+        st.dataframe(
+            selected_results,
+            width="stretch",
+            hide_index=True,
+        )
+
+        st.markdown(
+            "#### Fingerprint Width vs Collisions"
+        )
+
+        st.bar_chart(
+            selected_results,
+            x="bits",
+            y="collisions",
+        )
+
+        st.markdown(
+            "#### Execution Time Comparison"
+        )
+
+        st.line_chart(
+            selected_results,
+            x="bits",
+            y=[
+                "naive_ms",
+                "hash_ms",
+            ],
+        )
+
+        st.markdown(
+            "#### String Comparison Count"
+        )
+
+        st.bar_chart(
+            selected_results,
+            x="bits",
+            y=[
+                "naive_comparisons",
+                "hash_comparisons",
+            ],
+        )
+
+        st.markdown("#### Algorithm Speedup")
+
+        st.bar_chart(
+            selected_results,
+            x="bits",
+            y="speedup",
+        )
+
+        st.caption(
+            "Exact string verification prevents false "
+            "duplicate matches caused by hash collisions."
+        )
+
+    else:
+
+        st.info(
+            "Run 'uv run python fingerprints.py' "
+            "to generate fingerprint results."
+        )
+
+
+# ============================================================
+# SESSION 5 — PROFILING-DRIVEN OPTIMISATION
+# ============================================================
+
+with optimization_tab:
+
+    st.header("Profiling-Driven Search Optimisation")
+
+    optimization_results = load_experiment(
+        "optimization.csv",
+        integer_fields={
+            "size",
+            "matches",
             "baseline_operations",
             "optimized_operations",
-        ],
+            "break_even_queries",
+        },
     )
 
-    st.markdown("#### Index Construction Cost")
+    if optimization_results:
 
-    st.line_chart(
-        optimization_results,
-        x="size",
-        y="index_build_ms",
+        largest = optimization_results[-1]
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric(
+            "Catalogue Size",
+            f"{largest['size']:,}",
+        )
+
+        col2.metric(
+            "Search Speedup",
+            f"{largest['speedup']:.2f}x",
+        )
+
+        col3.metric(
+            "Operation Reduction",
+            f"{largest['operation_reduction']:.2f}%",
+        )
+
+        col4.metric(
+            "Break-even Queries",
+            int(largest["break_even_queries"])
+            if largest["break_even_queries"] >= 0
+            else "N/A",
+        )
+
+        st.dataframe(
+            optimization_results,
+            width="stretch",
+            hide_index=True,
+        )
+
+        st.markdown(
+            "#### Search Latency Comparison"
+        )
+
+        st.line_chart(
+            optimization_results,
+            x="size",
+            y=[
+                "baseline_ms",
+                "optimized_ms",
+            ],
+        )
+
+        st.markdown(
+            "#### Operation Count Comparison"
+        )
+
+        st.bar_chart(
+            optimization_results,
+            x="size",
+            y=[
+                "baseline_operations",
+                "optimized_operations",
+            ],
+        )
+
+        st.markdown(
+            "#### Index Construction Cost"
+        )
+
+        st.line_chart(
+            optimization_results,
+            x="size",
+            y="index_build_ms",
+        )
+
+        st.markdown("#### Search Speedup")
+
+        st.bar_chart(
+            optimization_results,
+            x="size",
+            y="speedup",
+        )
+
+        st.caption(
+            "Category indexing reduces unnecessary "
+            "product traversal at the cost of additional "
+            "memory and preprocessing."
+        )
+
+    else:
+
+        st.info(
+            "Run 'uv run python optimization.py' "
+            "to generate optimisation results."
+        )
+
+
+# ============================================================
+# SESSION 6 — BATCH SEARCH PERFORMANCE
+# ============================================================
+
+with batch_tab:
+
+    st.header("Batch Search Performance")
+
+    batch_results = load_experiment(
+        "batch_benchmark.csv",
+        integer_fields={
+            "size",
+            "batch_size",
+            "baseline_operations",
+            "optimized_operations",
+        },
+        boolean_fields={"correctness"},
     )
 
-    st.markdown("#### Search Speedup")
+    if batch_results:
 
-    st.bar_chart(
-        optimization_results,
-        x="size",
-        y="speedup",
-    )
+        available_batches = sorted(
+            {
+                int(row["batch_size"])
+                for row in batch_results
+            }
+        )
 
-else:
+        selected_batch = st.selectbox(
+            "Number of Search Requests",
+            available_batches,
+            index=len(available_batches) - 1,
+        )
 
-    st.info(
-        "Run optimization.py to generate benchmark results."
-    )
+        filtered_results = [
+            row
+            for row in batch_results
+            if row["batch_size"] == selected_batch
+        ]
+
+        largest = max(
+            filtered_results,
+            key=lambda row: row["size"],
+        )
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric(
+            "Catalogue Size",
+            f"{largest['size']:,}",
+        )
+
+        col2.metric(
+            "Batch Speedup",
+            f"{largest['speedup']:.2f}x",
+        )
+
+        col3.metric(
+            "Indexed Throughput",
+            f"{largest['optimized_qps']:,.2f} QPS",
+        )
+
+        col4.metric(
+            "End-to-End Speedup",
+            f"{largest['end_to_end_speedup']:.2f}x",
+        )
+
+        st.dataframe(
+            filtered_results,
+            width="stretch",
+            hide_index=True,
+        )
+
+        st.markdown(
+            "#### Median Query Latency (P50)"
+        )
+
+        st.line_chart(
+            filtered_results,
+            x="size",
+            y=[
+                "baseline_p50_ms",
+                "optimized_p50_ms",
+            ],
+        )
+
+        st.markdown(
+            "#### Tail Query Latency (P95)"
+        )
+
+        st.line_chart(
+            filtered_results,
+            x="size",
+            y=[
+                "baseline_p95_ms",
+                "optimized_p95_ms",
+            ],
+        )
+
+        st.markdown("#### Query Throughput")
+
+        st.bar_chart(
+            filtered_results,
+            x="size",
+            y=[
+                "baseline_qps",
+                "optimized_qps",
+            ],
+        )
+
+        st.markdown(
+            "#### Total Product Inspections"
+        )
+
+        st.bar_chart(
+            filtered_results,
+            x="size",
+            y=[
+                "baseline_operations",
+                "optimized_operations",
+            ],
+        )
+
+        st.markdown(
+            "#### End-to-End Performance"
+        )
+
+        st.bar_chart(
+            filtered_results,
+            x="size",
+            y=[
+                "speedup",
+                "end_to_end_speedup",
+            ],
+        )
+
+        if all(
+            row["correctness"]
+            for row in batch_results
+        ):
+
+            st.success(
+                "All recorded batch workloads passed "
+                "correctness verification."
+            )
+
+        else:
+
+            st.error(
+                "One or more recorded workloads failed "
+                "correctness verification."
+            )
+
+        st.caption(
+            "Throughput represents sequential in-process "
+            "search requests, not concurrent HTTP traffic."
+        )
+
+    else:
+
+        st.info(
+            "Run 'uv run python batch_benchmark.py' "
+            "to generate batch performance results."
+        )
+
+
+# ============================================================
+# FOOTER
+# ============================================================
+
+st.divider()
+
+st.caption(
+    "Smart Marketplace Search and Real-Time Analytics System "
+    "| Module 1 | Python · Streamlit · Algorithm Engineering"
+)
