@@ -1,7 +1,7 @@
 
 import csv
 from typing import TypedDict
-
+import hashlib
 
 class Product(TypedDict):
     id: int
@@ -104,3 +104,62 @@ class DynamicBuffer:
         self.total_copies += copies
 
         return copies
+
+
+
+def fingerprint(text: str, bits: int = 64) -> int:
+    if not 1 <= bits <= 256:
+        raise ValueError("bits must be between 1 and 256")
+
+    digest = hashlib.sha256(text.encode("utf-8")).digest()
+    value = int.from_bytes(digest, byteorder="big")
+
+    return value & ((1 << bits) - 1)
+
+
+def naive_duplicates(
+    descriptions: list[str],
+) -> tuple[int, int]:
+
+    duplicates = 0
+    comparisons = 0
+
+    for i in range(len(descriptions)):
+        for j in range(i):
+            comparisons += 1
+
+            if descriptions[i] == descriptions[j]:
+                duplicates += 1
+
+    return duplicates, comparisons
+
+
+def fingerprint_duplicates(
+    descriptions: list[str],
+    bits: int = 64,
+) -> tuple[int, int, int]:
+
+    buckets: dict[int, list[tuple[str, int]]] = {}
+
+    duplicates = 0
+    comparisons = 0
+    collisions = 0
+
+    for text in descriptions:
+        key = fingerprint(text, bits)
+        bucket = buckets.setdefault(key, [])
+
+        for i, (original, count) in enumerate(bucket):
+            comparisons += 1
+
+            if original == text:
+                duplicates += count
+                bucket[i] = (original, count + 1)
+                break
+
+            collisions += 1
+
+        else:
+            bucket.append((text, 1))
+
+    return duplicates, comparisons, collisions

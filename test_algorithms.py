@@ -11,6 +11,15 @@ from algorithms import (
     sequential_access,
     indirect_access,
 )
+from algorithms import (
+    fingerprint,
+    naive_duplicates,
+    fingerprint_duplicates,
+)
+
+
+
+
 
 
 class TestLinearSearch(unittest.TestCase):
@@ -122,6 +131,78 @@ class TestDynamicBuffer(unittest.TestCase):
         self.assertEqual(buffer.size, 0)
         self.assertEqual(buffer.capacity, 1)
         self.assertEqual(buffer.total_copies, 0)
+
+
+
+    
+class TestFingerprints(unittest.TestCase):
+
+    def test_fingerprint_consistency(self):
+        self.assertEqual(
+            fingerprint("Laptop"),
+            fingerprint("Laptop"),
+        )
+
+    def test_fingerprint_width(self):
+        for bits in [1, 4, 8, 16, 64, 256]:
+            value = fingerprint("Laptop", bits)
+
+            self.assertGreaterEqual(value, 0)
+            self.assertLess(value, 2 ** bits)
+
+    def test_duplicate_detection(self):
+        descriptions = [
+            "Laptop",
+            "Phone",
+            "Laptop",
+            "Mouse",
+            "Phone",
+            "Laptop",
+        ]
+
+        expected, _ = naive_duplicates(descriptions)
+
+        actual, _, _ = fingerprint_duplicates(
+            descriptions
+        )
+
+        self.assertEqual(expected, 4)
+        self.assertEqual(actual, expected)
+
+    def test_collision_handling(self):
+        descriptions = [
+            "Laptop",
+            "Phone",
+            "Mouse",
+            "Laptop",
+        ]
+
+        expected, _ = naive_duplicates(descriptions)
+
+        actual, _, collisions = fingerprint_duplicates(
+            descriptions,
+            bits=1,
+        )
+
+        self.assertEqual(actual, expected)
+        self.assertGreater(collisions, 0)
+
+    def test_empty_descriptions(self):
+        self.assertEqual(
+            naive_duplicates([]),
+            (0, 0),
+        )
+
+        self.assertEqual(
+            fingerprint_duplicates([]),
+            (0, 0, 0),
+        )
+
+    def test_invalid_fingerprint_width(self):
+        for bits in [0, -1, 257]:
+            with self.assertRaises(ValueError):
+                fingerprint("Laptop", bits)
+
 
 
 

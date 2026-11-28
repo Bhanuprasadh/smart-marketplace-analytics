@@ -192,3 +192,68 @@ if amortized_file.exists():
 else:
     st.info("Run amortized.py to generate buffer results.")
 
+
+st.divider()
+st.subheader("Expected Complexity — Fingerprints")
+
+fingerprint_file = Path("results/fingerprints.csv")
+
+if fingerprint_file.exists():
+
+    with fingerprint_file.open(newline="") as file:
+        fingerprint_results = [
+            {
+                key: float(value)
+                if key in ["naive_ms", "hash_ms", "speedup"]
+                else int(value)
+                for key, value in row.items()
+            }
+            for row in csv.DictReader(file)
+        ]
+
+    selected_size = st.selectbox(
+        "Fingerprint experiment dataset size",
+        [20, 1000, 5000],
+        index=2,
+    )
+
+    selected_results = [
+        row
+        for row in fingerprint_results
+        if row["size"] == selected_size
+    ]
+
+    st.dataframe(
+        selected_results,
+        width="stretch",
+        hide_index=True,
+    )
+
+    st.markdown("#### Fingerprint Width vs Collisions")
+
+    st.bar_chart(
+        selected_results,
+        x="bits",
+        y="collisions",
+    )
+
+    st.markdown("#### Execution Time Comparison")
+
+    st.line_chart(
+        selected_results,
+        x="bits",
+        y=["naive_ms", "hash_ms"],
+    )
+
+    st.markdown("#### Algorithm Speedup")
+
+    st.bar_chart(
+        selected_results,
+        x="bits",
+        y="speedup",
+    )
+
+else:
+    st.info(
+        "Run fingerprints.py to generate experiment results."
+    )
