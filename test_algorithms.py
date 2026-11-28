@@ -17,7 +17,10 @@ from algorithms import (
     fingerprint_duplicates,
 )
 
-
+from algorithms import (
+    build_category_index,
+    indexed_search,
+)
 
 
 
@@ -202,6 +205,108 @@ class TestFingerprints(unittest.TestCase):
         for bits in [0, -1, 257]:
             with self.assertRaises(ValueError):
                 fingerprint("Laptop", bits)
+
+
+
+class TestIndexedSearch(unittest.TestCase):
+
+    def setUp(self):
+
+        products_file = (
+            Path(__file__).resolve().parent
+            / "data"
+            / "products_20.csv"
+        )
+
+        self.products = load_products(str(products_file))
+
+        self.index = build_category_index(self.products)
+
+    def test_index_construction(self):
+
+        total = sum(
+            len(products)
+            for products in self.index.values()
+        )
+
+        self.assertEqual(total, len(self.products))
+
+        for category, products in self.index.items():
+
+            for product in products:
+                self.assertEqual(
+                    product["category"],
+                    category,
+                )
+
+    def test_search_correctness(self):
+
+        for category in self.index:
+
+            for max_price in [0, 30000, 60000, 100000]:
+
+                expected, _ = linear_search(
+                    self.products,
+                    max_price,
+                    category,
+                )
+
+                actual, _ = indexed_search(
+                    self.index,
+                    max_price,
+                    category,
+                )
+
+                self.assertEqual(actual, expected)
+
+    def test_empty_index(self):
+
+        index = build_category_index([])
+
+        self.assertEqual(index, {})
+
+        self.assertEqual(
+            indexed_search(index, 60000),
+            ([], 0),
+        )
+
+    def test_unknown_category(self):
+
+        results, operations = indexed_search(
+            self.index,
+            60000,
+            "Unknown Category",
+        )
+
+        self.assertEqual(results, [])
+        self.assertEqual(operations, 0)
+
+    def test_operation_reduction(self):
+
+        for category in self.index:
+
+            _, baseline_operations = linear_search(
+                self.products,
+                60000,
+                category,
+            )
+
+            _, optimized_operations = indexed_search(
+                self.index,
+                60000,
+                category,
+            )
+
+            self.assertEqual(
+                optimized_operations,
+                len(self.index[category]),
+            )
+
+            self.assertLessEqual(
+                optimized_operations,
+                baseline_operations,
+            )
+
 
 
 

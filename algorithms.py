@@ -163,3 +163,42 @@ def fingerprint_duplicates(
             bucket.append((text, 1))
 
     return duplicates, comparisons, collisions
+
+
+
+
+def build_category_index(
+    products: list[Product],
+) -> dict[str, list[Product]]:
+
+    index: dict[str, list[Product]] = {}
+
+    for product in products:
+        category = product["category"]
+
+        index.setdefault(category, []).append(product)
+
+    return index
+
+
+def indexed_search(
+    index: dict[str, list[Product]],
+    max_price: int,
+    category: str = "Electronics/Laptops",
+) -> tuple[list[Product], int]:
+
+    results: list[Product] = []
+    operations = 0
+
+    candidates = index.get(category, [])
+
+    for product in candidates:
+        operations += 1
+
+        if (
+            product["price"] <= max_price
+            and product["stock"] > 0
+        ):
+            results.append(product)
+
+    return results, operations

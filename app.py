@@ -257,3 +257,103 @@ else:
     st.info(
         "Run fingerprints.py to generate experiment results."
     )
+
+
+
+st.divider()
+st.subheader("Profiling-Driven Search Optimisation")
+
+optimization_file = Path("results/optimization.csv")
+
+if optimization_file.exists():
+
+    with optimization_file.open(newline="") as file:
+
+        optimization_results = [
+            {
+                key: float(value)
+                if key in [
+                    "baseline_ms",
+                    "optimized_ms",
+                    "index_build_ms",
+                    "speedup",
+                    "operation_reduction",
+                ]
+                else int(value)
+                for key, value in row.items()
+            }
+            for row in csv.DictReader(file)
+        ]
+
+    selected = optimization_results[-1]
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric(
+        "Catalogue Size",
+        f"{selected['size']:,}",
+    )
+
+    col2.metric(
+        "Search Speedup",
+        f"{selected['speedup']}x",
+    )
+
+    col3.metric(
+        "Operation Reduction",
+        f"{selected['operation_reduction']}%",
+    )
+
+    col4.metric(
+        "Break-even Queries",
+        selected["break_even_queries"]
+        if selected["break_even_queries"] >= 0
+        else "N/A",
+    )
+
+    st.dataframe(
+        optimization_results,
+        width="stretch",
+        hide_index=True,
+    )
+
+    st.markdown("#### Search Latency Comparison")
+
+    st.line_chart(
+        optimization_results,
+        x="size",
+        y=["baseline_ms", "optimized_ms"],
+    )
+
+    st.markdown("#### Operation Count Comparison")
+
+    st.bar_chart(
+        optimization_results,
+        x="size",
+        y=[
+            "baseline_operations",
+            "optimized_operations",
+        ],
+    )
+
+    st.markdown("#### Index Construction Cost")
+
+    st.line_chart(
+        optimization_results,
+        x="size",
+        y="index_build_ms",
+    )
+
+    st.markdown("#### Search Speedup")
+
+    st.bar_chart(
+        optimization_results,
+        x="size",
+        y="speedup",
+    )
+
+else:
+
+    st.info(
+        "Run optimization.py to generate benchmark results."
+    )
