@@ -13,6 +13,7 @@ from algorithms import (
     indexed_search,
 )
 
+from range_dashboard import render_range_dashboard
 
 # ============================================================
 # PAGE CONFIGURATION
@@ -249,6 +250,7 @@ st.caption(
     fingerprint_tab,
     optimization_tab,
     batch_tab,
+    range_tab,
 ) = st.tabs(
     [
         "Marketplace",
@@ -257,6 +259,7 @@ st.caption(
         "Fingerprints",
         "Optimisation",
         "Batch Performance",
+        "Range Analytics",
     ]
 )
 
@@ -980,7 +983,8 @@ with batch_tab:
             "Run 'uv run python batch_benchmark.py' "
             "to generate batch performance results."
         )
-
+with range_tab:
+    render_range_dashboard()  #------------------------------------------------------------------------------
 
 # ============================================================
 # FOOTER
