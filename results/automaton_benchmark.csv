@@ -1,0 +1,4 @@
+size,queries,text_length,suffix_count,automaton_states,automaton_transitions,automaton_clones,naive_ms,suffix_array_ms,automaton_ms,suffix_array_build_ms,automaton_build_ms,suffix_array_memory_kib,automaton_memory_kib,suffix_array_peak_kib,automaton_peak_kib,suffix_array_speedup,automaton_speedup,correctness
+20,100,1291,1311,1840,2789,529,0.247604,0.372063,0.559813,3.818958,1.2515,138.82,455.422,217.651,455.661,0.67,0.44,True
+1000,100,64994,65994,92890,139766,26896,11.66402,4.449166,40.582999,214.076792,61.4645,3803.94,22938.18,9993.032,22938.434,2.62,0.29,True
+5000,100,325183,330183,465624,699666,135441,56.394895,21.623917,329.509729,1395.16325,439.321625,18741.195,114937.469,50178.815,114937.728,2.61,0.17,True

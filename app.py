@@ -16,7 +16,6 @@ from algorithms import (
 from range_dashboard import render_range_dashboard
 from persistence_dashboard import render_persistence_dashboard
 from suffix_dashboard import render_suffix_dashboard
-
 # ============================================================
 # PAGE CONFIGURATION
 # ============================================================
@@ -255,19 +254,17 @@ st.caption(
     range_tab,
     persistence_tab,
     suffix_tab,
-) = st.tabs(
-    [
-        "Marketplace",
-        "Hardware",
-        "Amortised Analysis",
-        "Fingerprints",
-        "Optimisation",
-        "Batch Performance",
-        "Range Analytics",
-        "Catalogue Versions",
-        "Substring Search",
-    ]
-)
+) = st.tabs([
+    "Marketplace",
+    "Hardware",
+    "Amortised Analysis",
+    "Fingerprints",
+    "Optimisation",
+    "Batch Performance",
+    "Range Analytics",
+    "Catalogue Versions",
+    "Substring Search",
+])
 
 
 # ============================================================
