@@ -14,6 +14,7 @@ from algorithms import (
 )
 
 from range_dashboard import render_range_dashboard
+from persistence_dashboard import render_persistence_dashboard
 
 # ============================================================
 # PAGE CONFIGURATION
@@ -251,6 +252,7 @@ st.caption(
     optimization_tab,
     batch_tab,
     range_tab,
+    persistence_tab,
 ) = st.tabs(
     [
         "Marketplace",
@@ -260,6 +262,7 @@ st.caption(
         "Optimisation",
         "Batch Performance",
         "Range Analytics",
+        "Catalogue Versions",
     ]
 )
 
@@ -984,7 +987,10 @@ with batch_tab:
             "to generate batch performance results."
         )
 with range_tab:
-    render_range_dashboard()  #------------------------------------------------------------------------------
+    render_range_dashboard()
+    
+with persistence_tab:
+    render_persistence_dashboard()  #------------------------------------------------------------------------------
 
 # ============================================================
 # FOOTER
