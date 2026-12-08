@@ -1,0 +1,619 @@
+timestamp,event_type,anonymous_user,product_id,query,category
+1,search,anon-071,251,laptop,Electronics/Laptops
+2,view,anon-140,90,,Electronics/Laptops
+3,search,anon-024,224,laptop,Electronics/Laptops
+4,view,anon-051,734,,Electronics/Laptops
+5,view,anon-057,460,,Electronics/Laptops
+6,view,anon-002,778,,Electronics/Laptops
+7,view,anon-088,285,,Electronics/Laptops
+8,purchase,anon-087,105,,Electronics/Laptops
+9,search,anon-089,619,lightweight laptop for programming,Electronics/Laptops
+10,search,anon-118,550,lightweight laptop for programming,Electronics/Laptops
+11,purchase,anon-021,566,,Electronics/Laptops
+12,view,anon-093,592,,Electronics/Laptops
+13,search,anon-059,792,lightweight laptop for programming,Electronics/Laptops
+14,search,anon-060,888,lightweight laptop for programming,Electronics/Laptops
+15,search,anon-094,167,lightweight laptop for programming,Electronics/Laptops
+16,search,anon-069,719,lightweight laptop for programming,Electronics/Laptops
+17,view,anon-044,547,,Home/Furniture
+18,search,anon-098,277,portable computer,Electronics/Laptops
+19,view,anon-057,702,,Home/Furniture
+20,view,anon-015,235,,Electronics/Laptops
+21,view,anon-103,275,,Electronics/Laptops
+22,purchase,anon-081,218,,Electronics/Laptops
+23,search,anon-118,147,laptop,Electronics/Laptops
+24,search,anon-138,270,lightweight laptop for programming,Electronics/Laptops
+25,search,anon-103,371,portable computer,Electronics/Laptops
+26,purchase,anon-131,506,,Electronics/Laptops
+27,search,anon-029,157,lightweight laptop for programming,Electronics/Laptops
+28,view,anon-109,611,,Electronics/Laptops
+29,search,anon-120,542,lightweight laptop for programming,Electronics/Laptops
+30,view,anon-003,697,,Electronics/Laptops
+31,view,anon-138,769,,Electronics/Laptops
+32,view,anon-029,301,,Electronics/Laptops
+33,search,anon-068,996,laptop,Electronics/Laptops
+34,search,anon-028,892,laptop,Electronics/Laptops
+35,view,anon-130,624,,Electronics/Laptops
+36,search,anon-042,553,lightweight laptop for programming,Electronics/Laptops
+37,purchase,anon-001,614,,Home/Furniture
+38,search,anon-093,900,lightweight laptop for programming,Electronics/Laptops
+39,view,anon-062,60,,Home/Furniture
+40,view,anon-021,88,,Electronics/Laptops
+41,view,anon-137,785,,Electronics/Laptops
+42,view,anon-043,272,,Electronics/Laptops
+43,view,anon-055,952,,Electronics/Laptops
+44,view,anon-052,731,,Electronics/Laptops
+45,purchase,anon-096,449,,Electronics/Laptops
+46,search,anon-064,231,portable computer,Electronics/Laptops
+47,search,anon-059,603,lightweight laptop for programming,Electronics/Laptops
+48,search,anon-016,235,lightweight laptop for programming,Electronics/Laptops
+49,search,anon-085,73,lightweight laptop for programming,Electronics/Laptops
+50,search,anon-125,220,laptop,Electronics/Laptops
+50,search,anon-125,220,laptop,Electronics/Laptops
+51,view,anon-122,249,,Electronics/Laptops
+52,view,anon-049,97,,Electronics/Laptops
+53,search,anon-109,421,lightweight laptop for programming,Electronics/Laptops
+54,view,anon-026,63,,Electronics/Laptops
+55,search,anon-028,255,laptop,Electronics/Laptops
+56,view,anon-036,433,,Electronics/Laptops
+57,search,anon-020,454,lightweight laptop for programming,Electronics/Laptops
+58,view,anon-026,52,,Electronics/Laptops
+59,view,anon-004,993,,Electronics/Laptops
+60,view,anon-061,171,,Electronics/Laptops
+61,search,anon-103,925,laptop,Electronics/Laptops
+62,search,anon-100,272,lightweight laptop for programming,Electronics/Laptops
+63,view,anon-074,434,,Home/Furniture
+64,view,anon-125,159,,Electronics/Laptops
+65,search,anon-015,594,lightweight laptop for programming,Electronics/Laptops
+66,search,anon-081,59,portable computer,Electronics/Laptops
+67,search,anon-136,162,lightweight laptop for programming,Electronics/Laptops
+68,view,anon-048,71,,Electronics/Laptops
+69,view,anon-061,414,,Electronics/Laptops
+70,view,anon-064,593,,Electronics/Laptops
+71,view,anon-108,674,,Electronics/Laptops
+72,view,anon-067,210,,Electronics/Laptops
+73,search,anon-068,406,laptop,Electronics/Laptops
+74,view,anon-118,324,,Electronics/Laptops
+75,purchase,anon-003,470,,Home/Furniture
+76,view,anon-026,76,,Electronics/Laptops
+77,view,anon-034,956,,Electronics/Laptops
+78,search,anon-063,379,lightweight laptop for programming,Electronics/Laptops
+79,search,anon-140,721,lightweight laptop for programming,Electronics/Laptops
+80,purchase,anon-136,9,,Electronics/Laptops
+81,view,anon-027,962,,Electronics/Laptops
+82,search,anon-028,761,portable computer,Electronics/Laptops
+83,search,anon-054,735,laptop,Electronics/Laptops
+84,view,anon-068,518,,Electronics/Laptops
+85,purchase,anon-014,95,,Electronics/Laptops
+86,view,anon-012,4,,Electronics/Laptops
+87,search,anon-068,166,lightweight laptop for programming,Electronics/Laptops
+88,view,anon-110,575,,Electronics/Laptops
+89,search,anon-039,559,lightweight laptop for programming,Electronics/Laptops
+90,search,anon-038,441,lightweight laptop for programming,Electronics/Laptops
+91,search,anon-011,921,lightweight laptop for programming,Electronics/Laptops
+92,view,anon-027,363,,Electronics/Laptops
+93,view,anon-105,998,,Electronics/Laptops
+94,search,anon-061,886,laptop,Electronics/Laptops
+95,view,anon-046,903,,Electronics/Laptops
+96,search,anon-086,802,laptop,Electronics/Laptops
+97,view,anon-064,274,,Home/Furniture
+98,view,anon-098,894,,Electronics/Laptops
+99,search,anon-052,837,lightweight laptop for programming,Electronics/Laptops
+100,search,anon-059,229,ergonomic chair,Home/Furniture
+101,search,anon-085,286,lightweight laptop for programming,Electronics/Laptops
+102,purchase,anon-072,360,,Electronics/Laptops
+103,search,anon-138,340,laptop,Electronics/Laptops
+104,search,anon-067,183,ergonomic chair,Home/Furniture
+105,purchase,anon-010,112,,Electronics/Laptops
+106,search,anon-081,447,laptop,Electronics/Laptops
+107,view,anon-099,922,,Electronics/Laptops
+108,search,anon-112,2,laptop,Electronics/Laptops
+109,view,anon-051,373,,Electronics/Laptops
+110,purchase,anon-085,639,,Electronics/Laptops
+111,view,anon-077,520,,Electronics/Laptops
+112,search,anon-104,714,lightweight laptop for programming,Electronics/Laptops
+113,search,anon-108,681,lightweight laptop for programming,Electronics/Laptops
+114,view,anon-045,631,,Home/Furniture
+115,search,anon-001,312,laptop,Electronics/Laptops
+116,search,anon-083,477,lightweight laptop for programming,Electronics/Laptops
+117,view,anon-131,485,,Electronics/Laptops
+118,purchase,anon-044,675,,Electronics/Laptops
+119,view,anon-086,96,,Electronics/Laptops
+120,view,anon-080,231,,Electronics/Laptops
+120,view,anon-080,231,,Electronics/Laptops
+121,search,anon-012,251,portable computer,Electronics/Laptops
+122,view,anon-019,467,,Home/Furniture
+123,view,anon-050,736,,Electronics/Laptops
+124,search,anon-063,152,laptop,Electronics/Laptops
+125,search,anon-028,798,laptop,Electronics/Laptops
+126,search,anon-133,476,laptop,Electronics/Laptops
+127,search,anon-032,468,lightweight laptop for programming,Electronics/Laptops
+128,search,anon-136,573,lightweight laptop for programming,Electronics/Laptops
+129,purchase,anon-114,628,,Electronics/Laptops
+130,view,anon-110,851,,Electronics/Laptops
+131,search,anon-041,762,ergonomic chair,Home/Furniture
+132,search,anon-064,861,portable computer,Electronics/Laptops
+133,view,anon-134,497,,Electronics/Laptops
+134,search,anon-020,731,laptop,Electronics/Laptops
+135,search,anon-082,915,lightweight laptop for programming,Electronics/Laptops
+136,search,anon-060,393,laptop,Electronics/Laptops
+137,view,anon-017,425,,Electronics/Laptops
+138,view,anon-107,64,,Electronics/Laptops
+139,search,anon-006,878,lightweight laptop for programming,Electronics/Laptops
+140,view,anon-123,7,,Electronics/Laptops
+141,search,anon-100,874,ergonomic chair,Home/Furniture
+142,view,anon-138,766,,Electronics/Laptops
+143,view,anon-057,500,,Electronics/Laptops
+144,search,anon-008,399,lightweight laptop for programming,Electronics/Laptops
+145,view,anon-104,742,,Electronics/Laptops
+146,search,anon-033,638,lightweight laptop for programming,Electronics/Laptops
+147,purchase,anon-007,86,,Electronics/Laptops
+148,search,anon-119,187,laptop,Electronics/Laptops
+149,search,anon-055,466,lightweight laptop for programming,Electronics/Laptops
+150,view,anon-098,285,,Electronics/Laptops
+151,view,anon-065,855,,Electronics/Laptops
+152,search,anon-139,54,lightweight laptop for programming,Electronics/Laptops
+153,search,anon-018,800,ergonomic chair,Home/Furniture
+154,search,anon-008,973,ergonomic chair,Home/Furniture
+155,view,anon-040,245,,Electronics/Laptops
+156,view,anon-056,477,,Electronics/Laptops
+157,view,anon-043,621,,Electronics/Laptops
+158,view,anon-030,797,,Electronics/Laptops
+159,purchase,anon-028,593,,Electronics/Laptops
+160,search,anon-097,407,lightweight laptop for programming,Electronics/Laptops
+161,search,anon-063,105,ergonomic chair,Home/Furniture
+162,search,anon-031,816,laptop,Electronics/Laptops
+163,view,anon-089,546,,Home/Furniture
+164,search,anon-130,664,laptop,Electronics/Laptops
+165,view,anon-126,109,,Electronics/Laptops
+166,search,anon-118,725,laptop,Electronics/Laptops
+167,search,anon-134,989,lightweight laptop for programming,Electronics/Laptops
+168,view,anon-138,794,,Electronics/Laptops
+169,search,anon-069,331,laptop,Electronics/Laptops
+170,view,anon-023,286,,Electronics/Laptops
+171,search,anon-119,584,portable computer,Electronics/Laptops
+172,search,anon-008,507,laptop,Electronics/Laptops
+173,search,anon-055,364,portable computer,Electronics/Laptops
+174,search,anon-071,570,portable computer,Electronics/Laptops
+175,purchase,anon-022,248,,Electronics/Laptops
+176,search,anon-062,708,portable computer,Electronics/Laptops
+177,view,anon-115,812,,Electronics/Laptops
+178,search,anon-104,709,lightweight laptop for programming,Electronics/Laptops
+179,view,anon-095,485,,Electronics/Laptops
+180,search,anon-085,361,laptop,Electronics/Laptops
+181,search,anon-065,237,portable computer,Electronics/Laptops
+182,search,anon-031,761,lightweight laptop for programming,Electronics/Laptops
+183,view,anon-048,197,,Electronics/Laptops
+184,search,anon-135,612,lightweight laptop for programming,Electronics/Laptops
+185,search,anon-050,304,lightweight laptop for programming,Electronics/Laptops
+186,search,anon-004,726,lightweight laptop for programming,Electronics/Laptops
+187,search,anon-014,567,laptop,Electronics/Laptops
+188,purchase,anon-126,106,,Electronics/Laptops
+189,view,anon-121,491,,Electronics/Laptops
+190,search,anon-014,259,laptop,Electronics/Laptops
+191,search,anon-017,411,ergonomic chair,Home/Furniture
+192,view,anon-014,156,,Electronics/Laptops
+193,view,anon-078,88,,Electronics/Laptops
+194,search,anon-107,621,ergonomic chair,Home/Furniture
+195,view,anon-134,390,,Electronics/Laptops
+196,search,anon-110,313,laptop,Electronics/Laptops
+197,search,anon-026,971,laptop,Electronics/Laptops
+198,view,anon-068,677,,Electronics/Laptops
+199,search,anon-020,161,lightweight laptop for programming,Electronics/Laptops
+200,search,anon-121,299,lightweight laptop for programming,Electronics/Laptops
+201,search,anon-073,720,lightweight laptop for programming,Electronics/Laptops
+202,search,anon-060,947,portable computer,Electronics/Laptops
+203,view,anon-051,436,,Electronics/Laptops
+204,search,anon-039,931,lightweight laptop for programming,Electronics/Laptops
+205,search,anon-016,170,lightweight laptop for programming,Electronics/Laptops
+206,view,anon-074,450,,Electronics/Laptops
+207,view,anon-104,966,,Electronics/Laptops
+208,view,anon-113,83,,Electronics/Laptops
+209,view,anon-083,619,,Electronics/Laptops
+210,search,anon-006,784,lightweight laptop for programming,Electronics/Laptops
+211,search,anon-011,782,laptop,Electronics/Laptops
+212,search,anon-114,939,portable computer,Electronics/Laptops
+213,purchase,anon-112,651,,Electronics/Laptops
+214,purchase,anon-121,357,,Electronics/Laptops
+215,search,anon-027,879,laptop,Electronics/Laptops
+216,search,anon-127,296,lightweight laptop for programming,Electronics/Laptops
+217,search,anon-010,466,laptop,Electronics/Laptops
+218,search,anon-030,994,lightweight laptop for programming,Electronics/Laptops
+219,view,anon-001,674,,Electronics/Laptops
+220,search,anon-014,193,portable computer,Electronics/Laptops
+221,view,anon-128,641,,Electronics/Laptops
+222,search,anon-069,563,laptop,Electronics/Laptops
+223,search,anon-125,125,lightweight laptop for programming,Electronics/Laptops
+224,view,anon-062,727,,Electronics/Laptops
+225,view,anon-105,96,,Electronics/Laptops
+226,view,anon-030,473,,Electronics/Laptops
+227,view,anon-040,511,,Home/Furniture
+228,search,anon-070,426,ergonomic chair,Home/Furniture
+229,purchase,anon-063,468,,Electronics/Laptops
+230,search,anon-131,765,laptop,Electronics/Laptops
+231,view,anon-071,792,,Electronics/Laptops
+232,search,anon-130,274,portable computer,Electronics/Laptops
+233,search,anon-077,858,portable computer,Electronics/Laptops
+234,purchase,anon-126,887,,Electronics/Laptops
+235,view,anon-089,341,,Electronics/Laptops
+236,view,anon-117,956,,Electronics/Laptops
+237,search,anon-062,586,lightweight laptop for programming,Electronics/Laptops
+238,view,anon-106,45,,Electronics/Laptops
+239,search,anon-098,396,lightweight laptop for programming,Electronics/Laptops
+240,view,anon-039,508,,Home/Furniture
+240,view,anon-039,508,,Home/Furniture
+241,search,anon-085,891,ergonomic chair,Home/Furniture
+242,view,anon-026,539,,Electronics/Laptops
+243,search,anon-037,420,ergonomic chair,Home/Furniture
+244,purchase,anon-020,481,,Electronics/Laptops
+245,search,anon-102,666,portable computer,Electronics/Laptops
+246,search,anon-137,390,lightweight laptop for programming,Electronics/Laptops
+247,view,anon-125,894,,Home/Furniture
+248,view,anon-061,647,,Electronics/Laptops
+249,search,anon-059,765,laptop,Electronics/Laptops
+250,purchase,anon-026,455,,Electronics/Laptops
+251,search,anon-008,48,lightweight laptop for programming,Electronics/Laptops
+252,search,anon-092,384,lightweight laptop for programming,Electronics/Laptops
+253,search,anon-106,580,laptop,Electronics/Laptops
+254,search,anon-045,81,laptop,Electronics/Laptops
+255,search,anon-062,510,laptop,Electronics/Laptops
+256,search,anon-119,654,ergonomic chair,Home/Furniture
+257,search,anon-003,921,lightweight laptop for programming,Electronics/Laptops
+258,purchase,anon-140,162,,Electronics/Laptops
+259,purchase,anon-077,655,,Electronics/Laptops
+260,view,anon-117,866,,Home/Furniture
+261,purchase,anon-124,110,,Electronics/Laptops
+262,view,anon-076,717,,Electronics/Laptops
+263,purchase,anon-102,282,,Electronics/Laptops
+264,view,anon-013,933,,Electronics/Laptops
+265,search,anon-074,795,laptop,Electronics/Laptops
+266,view,anon-091,225,,Electronics/Laptops
+267,view,anon-036,644,,Electronics/Laptops
+268,view,anon-011,317,,Electronics/Laptops
+269,search,anon-094,750,portable computer,Electronics/Laptops
+270,purchase,anon-084,766,,Electronics/Laptops
+271,search,anon-139,898,laptop,Electronics/Laptops
+272,view,anon-070,851,,Home/Furniture
+273,purchase,anon-124,991,,Electronics/Laptops
+274,view,anon-087,824,,Electronics/Laptops
+275,purchase,anon-037,773,,Electronics/Laptops
+276,view,anon-102,991,,Home/Furniture
+277,view,anon-024,810,,Electronics/Laptops
+278,search,anon-032,466,lightweight laptop for programming,Electronics/Laptops
+279,view,anon-068,599,,Electronics/Laptops
+280,view,anon-096,111,,Electronics/Laptops
+281,search,anon-084,938,laptop,Electronics/Laptops
+282,view,anon-119,932,,Electronics/Laptops
+283,view,anon-030,144,,Electronics/Laptops
+284,search,anon-127,119,lightweight laptop for programming,Electronics/Laptops
+285,view,anon-035,398,,Electronics/Laptops
+286,view,anon-139,430,,Electronics/Laptops
+287,view,anon-107,671,,Electronics/Laptops
+288,search,anon-105,962,lightweight laptop for programming,Electronics/Laptops
+289,search,anon-095,223,ergonomic chair,Home/Furniture
+290,purchase,anon-093,102,,Electronics/Laptops
+291,search,anon-092,63,ergonomic chair,Home/Furniture
+292,search,anon-032,972,lightweight laptop for programming,Electronics/Laptops
+293,search,anon-055,658,portable computer,Electronics/Laptops
+294,purchase,anon-013,806,,Electronics/Laptops
+295,purchase,anon-053,71,,Electronics/Laptops
+296,view,anon-056,833,,Electronics/Laptops
+297,search,anon-038,808,portable computer,Electronics/Laptops
+298,search,anon-038,134,ergonomic chair,Home/Furniture
+299,view,anon-029,677,,Electronics/Laptops
+300,search,anon-092,809,portable computer,Electronics/Laptops
+301,view,anon-005,179,,Electronics/Accessories
+302,search,anon-108,539,5g smartphone,Electronics/Phones
+303,search,anon-115,797,5g smartphone,Electronics/Phones
+304,view,anon-116,516,,Electronics/Phones
+305,view,anon-134,309,,Electronics/Phones
+306,purchase,anon-016,491,,Electronics/Phones
+307,search,anon-028,503,wireless headset,Electronics/Accessories
+308,search,anon-021,330,usb-c docking hub,Electronics/Accessories
+309,search,anon-071,640,compact phone,Electronics/Phones
+310,view,anon-084,391,,Electronics/Phones
+310,search,anon-020,391,5g smartphone,Electronics/Phones
+311,search,anon-111,102,compact phone,Electronics/Phones
+311,search,anon-023,102,5g smartphone,Electronics/Phones
+312,view,anon-056,441,,Electronics/Phones
+312,search,anon-015,441,5g smartphone,Electronics/Phones
+313,search,anon-117,409,wireless headset,Electronics/Accessories
+313,search,anon-014,409,5g smartphone,Electronics/Accessories
+314,search,anon-081,682,usb-c docking hub,Electronics/Accessories
+314,search,anon-009,682,5g smartphone,Electronics/Accessories
+315,search,anon-122,69,5g smartphone,Electronics/Phones
+315,search,anon-003,69,5g smartphone,Electronics/Phones
+316,search,anon-025,763,usb-c docking hub,Electronics/Accessories
+316,search,anon-024,763,5g smartphone,Electronics/Accessories
+317,search,anon-016,601,5g smartphone,Electronics/Phones
+317,search,anon-018,601,5g smartphone,Electronics/Phones
+318,view,anon-106,363,,Electronics/Phones
+318,search,anon-022,363,5g smartphone,Electronics/Phones
+319,search,anon-014,992,wireless headset,Electronics/Accessories
+319,search,anon-010,992,5g smartphone,Electronics/Accessories
+320,search,anon-130,218,compact phone,Electronics/Phones
+320,search,anon-005,218,5g smartphone,Electronics/Phones
+321,search,anon-028,359,compact phone,Electronics/Phones
+322,search,anon-072,588,wireless headset,Electronics/Accessories
+323,search,anon-007,624,5g smartphone,Electronics/Phones
+324,view,anon-069,30,,Electronics/Accessories
+325,view,anon-080,944,,Electronics/Phones
+326,search,anon-037,580,5g smartphone,Electronics/Phones
+327,search,anon-008,94,compact phone,Electronics/Phones
+328,search,anon-108,465,usb-c docking hub,Electronics/Accessories
+329,search,anon-084,796,5g smartphone,Electronics/Phones
+330,view,anon-014,160,,Electronics/Accessories
+331,view,anon-021,279,,Electronics/Phones
+332,search,anon-114,425,compact phone,Electronics/Phones
+333,view,anon-030,354,,Electronics/Phones
+334,search,anon-125,540,compact phone,Electronics/Phones
+335,search,anon-102,614,usb-c docking hub,Electronics/Accessories
+336,search,anon-055,786,5g smartphone,Electronics/Phones
+337,search,anon-084,123,5g smartphone,Electronics/Phones
+338,view,anon-045,133,,Electronics/Phones
+339,view,anon-129,573,,Electronics/Phones
+340,view,anon-019,407,,Electronics/Accessories
+341,search,anon-005,471,wireless headset,Electronics/Accessories
+342,view,anon-110,588,,Electronics/Accessories
+343,view,anon-075,118,,Electronics/Phones
+344,purchase,anon-044,821,,Electronics/Phones
+345,search,anon-093,91,wireless headset,Electronics/Accessories
+346,search,anon-112,604,compact phone,Electronics/Phones
+347,search,anon-080,764,5g smartphone,Electronics/Phones
+348,search,anon-044,79,5g smartphone,Electronics/Phones
+349,search,anon-131,199,compact phone,Electronics/Phones
+350,search,anon-038,242,wireless headset,Electronics/Accessories
+351,search,anon-045,617,5g smartphone,Electronics/Phones
+352,view,anon-020,182,,Electronics/Phones
+353,view,anon-119,773,,Electronics/Accessories
+354,view,anon-083,885,,Electronics/Phones
+355,search,anon-113,70,wireless headset,Electronics/Accessories
+356,view,anon-071,606,,Electronics/Phones
+357,view,anon-080,473,,Electronics/Phones
+358,search,anon-074,79,compact phone,Electronics/Phones
+359,purchase,anon-024,630,,Electronics/Phones
+360,search,anon-011,461,compact phone,Electronics/Phones
+360,search,anon-011,461,compact phone,Electronics/Phones
+361,view,anon-049,330,,Electronics/Accessories
+362,view,anon-016,462,,Electronics/Phones
+363,view,anon-088,732,,Electronics/Phones
+364,view,anon-011,254,,Electronics/Phones
+365,purchase,anon-135,536,,Electronics/Accessories
+366,search,anon-073,397,compact phone,Electronics/Phones
+367,search,anon-014,809,5g smartphone,Electronics/Phones
+368,search,anon-085,97,compact phone,Electronics/Phones
+369,search,anon-065,742,compact phone,Electronics/Phones
+370,purchase,anon-039,342,,Electronics/Accessories
+371,view,anon-090,318,,Electronics/Phones
+372,view,anon-101,133,,Electronics/Accessories
+373,purchase,anon-080,573,,Electronics/Phones
+374,view,anon-033,687,,Electronics/Phones
+375,purchase,anon-135,96,,Electronics/Accessories
+376,search,anon-093,19,compact phone,Electronics/Phones
+377,search,anon-055,350,5g smartphone,Electronics/Phones
+378,search,anon-058,141,wireless headset,Electronics/Accessories
+379,search,anon-026,520,5g smartphone,Electronics/Phones
+380,view,anon-135,39,,Electronics/Accessories
+381,view,anon-034,612,,Electronics/Phones
+382,search,anon-043,739,5g smartphone,Electronics/Phones
+383,search,anon-061,993,compact phone,Electronics/Phones
+384,search,anon-115,240,compact phone,Electronics/Phones
+385,search,anon-121,926,compact phone,Electronics/Phones
+386,search,anon-113,473,wireless headset,Electronics/Accessories
+387,view,anon-129,541,,Electronics/Accessories
+388,search,anon-052,821,compact phone,Electronics/Phones
+389,view,anon-014,657,,Electronics/Phones
+390,search,anon-027,729,compact phone,Electronics/Phones
+391,view,anon-073,86,,Electronics/Accessories
+392,search,anon-132,151,usb-c docking hub,Electronics/Accessories
+393,search,anon-057,837,usb-c docking hub,Electronics/Accessories
+394,search,anon-007,425,compact phone,Electronics/Phones
+395,view,anon-061,396,,Electronics/Phones
+396,search,anon-008,327,wireless headset,Electronics/Accessories
+397,view,anon-086,811,,Electronics/Accessories
+398,search,anon-121,713,5g smartphone,Electronics/Phones
+399,view,anon-121,460,,Electronics/Accessories
+400,purchase,anon-005,263,,Electronics/Phones
+401,search,anon-136,434,5g smartphone,Electronics/Phones
+402,search,anon-078,125,5g smartphone,Electronics/Phones
+403,search,anon-118,65,5g smartphone,Electronics/Phones
+404,purchase,anon-138,17,,Electronics/Phones
+405,view,anon-037,299,,Electronics/Phones
+406,view,anon-062,585,,Electronics/Phones
+407,view,anon-022,537,,Electronics/Phones
+408,search,anon-135,558,wireless headset,Electronics/Accessories
+409,purchase,anon-006,400,,Electronics/Phones
+410,search,anon-100,383,wireless headset,Electronics/Accessories
+411,search,anon-018,354,5g smartphone,Electronics/Phones
+412,view,anon-027,791,,Electronics/Phones
+413,view,anon-035,46,,Electronics/Phones
+414,search,anon-045,851,5g smartphone,Electronics/Phones
+415,search,anon-123,647,usb-c docking hub,Electronics/Accessories
+416,search,anon-118,38,5g smartphone,Electronics/Phones
+417,search,anon-052,908,5g smartphone,Electronics/Phones
+418,purchase,anon-132,408,,Electronics/Phones
+419,view,anon-065,38,,Electronics/Accessories
+420,search,anon-092,883,usb-c docking hub,Electronics/Accessories
+421,view,anon-085,280,,Electronics/Accessories
+422,search,anon-103,762,5g smartphone,Electronics/Phones
+423,purchase,anon-087,998,,Electronics/Phones
+424,view,anon-095,947,,Electronics/Phones
+425,search,anon-022,745,usb-c docking hub,Electronics/Accessories
+426,search,anon-047,559,compact phone,Electronics/Phones
+427,search,anon-084,677,5g smartphone,Electronics/Phones
+428,search,anon-110,171,5g smartphone,Electronics/Phones
+429,search,anon-011,745,usb-c docking hub,Electronics/Accessories
+430,search,anon-112,282,wireless headset,Electronics/Accessories
+431,view,anon-015,77,,Electronics/Phones
+432,search,anon-132,821,usb-c docking hub,Electronics/Accessories
+433,search,anon-008,147,usb-c docking hub,Electronics/Accessories
+434,view,anon-113,36,,Electronics/Accessories
+435,search,anon-094,371,5g smartphone,Electronics/Phones
+436,view,anon-040,696,,Electronics/Phones
+437,search,anon-114,782,compact phone,Electronics/Phones
+438,search,anon-094,408,5g smartphone,Electronics/Phones
+439,search,anon-030,27,5g smartphone,Electronics/Phones
+440,search,anon-100,936,usb-c docking hub,Electronics/Accessories
+441,search,anon-067,721,compact phone,Electronics/Phones
+442,purchase,anon-074,711,,Electronics/Phones
+443,search,anon-032,139,wireless headset,Electronics/Accessories
+444,search,anon-114,90,wireless headset,Electronics/Accessories
+445,purchase,anon-082,684,,Electronics/Accessories
+446,search,anon-139,298,5g smartphone,Electronics/Phones
+447,view,anon-045,813,,Electronics/Accessories
+448,search,anon-052,812,5g smartphone,Electronics/Phones
+449,view,anon-007,370,,Electronics/Phones
+450,search,anon-034,627,compact phone,Electronics/Phones
+451,search,anon-102,735,wireless headset,Electronics/Accessories
+452,view,anon-105,844,,Electronics/Accessories
+453,search,anon-082,658,compact phone,Electronics/Phones
+454,search,anon-133,353,5g smartphone,Electronics/Phones
+455,view,anon-047,787,,Electronics/Phones
+456,search,anon-015,852,wireless headset,Electronics/Accessories
+457,search,anon-043,166,5g smartphone,Electronics/Phones
+458,view,anon-089,971,,Electronics/Phones
+459,view,anon-021,257,,Electronics/Accessories
+460,purchase,anon-071,129,,Electronics/Phones
+461,view,anon-024,515,,Electronics/Phones
+462,view,anon-040,176,,Electronics/Phones
+463,view,anon-087,863,,Electronics/Phones
+464,search,anon-008,84,wireless headset,Electronics/Accessories
+465,view,anon-068,667,,Electronics/Phones
+466,view,anon-008,510,,Electronics/Phones
+467,view,anon-078,495,,Electronics/Accessories
+468,view,anon-104,305,,Electronics/Phones
+469,view,anon-041,451,,Electronics/Phones
+470,search,anon-088,622,5g smartphone,Electronics/Phones
+471,view,anon-082,752,,Electronics/Phones
+472,search,anon-103,134,wireless headset,Electronics/Accessories
+473,view,anon-028,327,,Electronics/Accessories
+474,search,anon-116,254,5g smartphone,Electronics/Phones
+475,search,anon-099,885,5g smartphone,Electronics/Phones
+476,search,anon-041,834,compact phone,Electronics/Phones
+477,view,anon-081,195,,Electronics/Phones
+478,search,anon-132,479,usb-c docking hub,Electronics/Accessories
+479,search,anon-006,93,compact phone,Electronics/Phones
+480,view,anon-062,221,,Electronics/Accessories
+480,view,anon-062,221,,Electronics/Accessories
+481,search,anon-073,507,compact phone,Electronics/Phones
+482,view,anon-121,293,,Electronics/Phones
+483,view,anon-111,138,,Electronics/Phones
+484,view,anon-104,375,,Electronics/Accessories
+485,search,anon-050,372,5g smartphone,Electronics/Phones
+486,search,anon-130,462,compact phone,Electronics/Phones
+487,search,anon-031,132,usb-c docking hub,Electronics/Accessories
+488,search,anon-087,572,wireless headset,Electronics/Accessories
+489,view,anon-051,617,,Electronics/Accessories
+490,view,anon-012,40,,Electronics/Phones
+491,search,anon-122,532,5g smartphone,Electronics/Phones
+492,view,anon-132,144,,Electronics/Phones
+493,view,anon-042,403,,Electronics/Phones
+494,view,anon-077,608,,Electronics/Accessories
+495,view,anon-137,502,,Electronics/Phones
+496,search,anon-005,378,usb-c docking hub,Electronics/Accessories
+497,search,anon-107,598,5g smartphone,Electronics/Phones
+498,view,anon-007,612,,Electronics/Phones
+499,purchase,anon-059,739,,Electronics/Phones
+500,search,anon-135,645,5g smartphone,Electronics/Phones
+501,view,anon-098,152,,Electronics/Accessories
+502,search,anon-029,196,usb-c docking hub,Electronics/Accessories
+503,search,anon-039,423,5g smartphone,Electronics/Phones
+504,search,anon-121,894,usb-c docking hub,Electronics/Accessories
+505,view,anon-036,532,,Electronics/Accessories
+506,search,anon-123,539,5g smartphone,Electronics/Phones
+507,purchase,anon-118,935,,Electronics/Phones
+508,view,anon-068,625,,Electronics/Phones
+509,purchase,anon-072,572,,Electronics/Phones
+510,purchase,anon-077,790,,Electronics/Phones
+511,search,anon-126,325,5g smartphone,Electronics/Phones
+512,view,anon-071,295,,Electronics/Phones
+513,view,anon-098,918,,Electronics/Phones
+514,view,anon-038,298,,Electronics/Accessories
+515,purchase,anon-021,355,,Electronics/Phones
+516,view,anon-123,220,,Electronics/Accessories
+517,view,anon-070,141,,Electronics/Phones
+518,view,anon-062,249,,Electronics/Phones
+519,purchase,anon-058,654,,Electronics/Phones
+520,search,anon-085,735,5g smartphone,Electronics/Phones
+521,view,anon-036,6,,Electronics/Phones
+522,purchase,anon-041,417,,Electronics/Accessories
+523,view,anon-122,489,,Electronics/Phones
+524,view,anon-074,329,,Electronics/Phones
+525,search,anon-023,668,5g smartphone,Electronics/Phones
+526,view,anon-010,936,,Electronics/Phones
+527,search,anon-046,957,wireless headset,Electronics/Accessories
+528,purchase,anon-102,807,,Electronics/Accessories
+529,purchase,anon-075,898,,Electronics/Phones
+530,search,anon-028,951,5g smartphone,Electronics/Phones
+531,search,anon-140,537,wireless headset,Electronics/Accessories
+532,purchase,anon-130,480,,Electronics/Phones
+533,view,anon-085,167,,Electronics/Phones
+534,view,anon-048,15,,Electronics/Accessories
+535,view,anon-050,180,,Electronics/Accessories
+536,view,anon-104,847,,Electronics/Phones
+537,search,anon-103,686,compact phone,Electronics/Phones
+538,purchase,anon-123,332,,Electronics/Phones
+539,search,anon-099,242,wireless headset,Electronics/Accessories
+540,search,anon-085,310,compact phone,Electronics/Phones
+541,view,anon-067,670,,Electronics/Phones
+542,search,anon-031,477,5g smartphone,Electronics/Phones
+543,search,anon-129,946,5g smartphone,Electronics/Phones
+544,view,anon-080,707,,Electronics/Accessories
+545,purchase,anon-076,377,,Electronics/Phones
+546,search,anon-035,490,compact phone,Electronics/Phones
+547,view,anon-096,426,,Electronics/Phones
+548,purchase,anon-138,822,,Electronics/Accessories
+549,search,anon-064,697,compact phone,Electronics/Phones
+550,view,anon-021,539,,Electronics/Accessories
+551,view,anon-020,940,,Electronics/Phones
+552,search,anon-130,208,compact phone,Electronics/Phones
+553,search,anon-084,875,compact phone,Electronics/Phones
+554,search,anon-053,735,compact phone,Electronics/Phones
+555,search,anon-131,457,compact phone,Electronics/Phones
+556,search,anon-132,426,usb-c docking hub,Electronics/Accessories
+557,search,anon-119,689,compact phone,Electronics/Phones
+558,view,anon-102,261,,Electronics/Accessories
+559,view,anon-019,47,,Electronics/Accessories
+560,view,anon-139,62,,Electronics/Phones
+561,search,anon-121,33,wireless headset,Electronics/Accessories
+562,search,anon-035,785,5g smartphone,Electronics/Phones
+563,view,anon-108,384,,Electronics/Phones
+564,search,anon-097,385,wireless headset,Electronics/Accessories
+565,purchase,anon-139,137,,Electronics/Phones
+566,search,anon-046,551,compact phone,Electronics/Phones
+567,search,anon-058,855,5g smartphone,Electronics/Phones
+568,search,anon-077,475,5g smartphone,Electronics/Phones
+569,view,anon-137,389,,Electronics/Accessories
+570,search,anon-089,159,usb-c docking hub,Electronics/Accessories
+571,purchase,anon-029,33,,Electronics/Phones
+572,search,anon-005,247,usb-c docking hub,Electronics/Accessories
+573,search,anon-009,458,5g smartphone,Electronics/Phones
+574,view,anon-013,251,,Electronics/Phones
+575,search,anon-060,553,usb-c docking hub,Electronics/Accessories
+576,view,anon-015,144,,Electronics/Phones
+577,search,anon-082,592,compact phone,Electronics/Phones
+578,view,anon-083,243,,Electronics/Phones
+579,search,anon-134,227,5g smartphone,Electronics/Phones
+580,search,anon-045,642,5g smartphone,Electronics/Phones
+581,view,anon-013,996,,Electronics/Accessories
+582,view,anon-098,805,,Electronics/Phones
+583,view,anon-105,153,,Electronics/Phones
+584,search,anon-138,485,5g smartphone,Electronics/Phones
+585,search,anon-037,826,5g smartphone,Electronics/Phones
+586,search,anon-106,992,compact phone,Electronics/Phones
+587,view,anon-100,249,,Electronics/Phones
+588,search,anon-021,945,5g smartphone,Electronics/Phones
+589,search,anon-138,742,compact phone,Electronics/Phones
+590,search,anon-097,690,usb-c docking hub,Electronics/Accessories
+591,search,anon-019,193,compact phone,Electronics/Phones
+592,view,anon-056,491,,Electronics/Accessories
+593,purchase,anon-078,980,,Electronics/Phones
+594,search,anon-049,986,wireless headset,Electronics/Accessories
+595,view,anon-123,937,,Electronics/Accessories
+596,view,anon-053,407,,Electronics/Phones
+597,view,anon-073,390,,Electronics/Accessories
+598,view,anon-079,268,,Electronics/Phones
+599,view,anon-120,101,,Electronics/Phones
+600,view,anon-082,937,,Electronics/Accessories
+120,view,anon-099,1,,Electronics/Laptops
+-5,search,anon-077,2,invalid late event,Electronics/Phones

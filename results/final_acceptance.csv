@@ -1,0 +1,9 @@
+check,value
+window_events,312
+duplicates_removed,5
+late_events_dropped,1
+drift_detected,true
+catalogue_size,1000
+historical_version_preserved,true
+old_stock_visible_at_old_version,true
+new_stock_removed_after_update,true

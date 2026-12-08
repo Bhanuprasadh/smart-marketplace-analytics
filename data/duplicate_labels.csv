@@ -1,0 +1,7 @@
+left_id,right_id,duplicate
+1,101,true
+2,105,true
+4,109,true
+1,2,false
+4,5,false
+3,4,false

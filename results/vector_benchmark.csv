@@ -1,0 +1,4 @@
+dimension,kd_nodes_visited,kd_ms,kd_recall10,ball_nodes_visited,ball_ms,hnsw_visited,hnsw_ms,hnsw_recall10,ivf_recall10,ivf_ms,pq_mean_err
+8,113,0.1692,1.0,67,0.2018,59,0.0949,1.0,1.0,0.1092,0.1872
+16,191,0.3717,1.0,99,0.4741,83,0.1777,1.0,1.0,0.1717,0.2353
+32,200,0.6384,1.0,111,0.9855,64,0.2255,1.0,1.0,0.2697,0.4375

@@ -1,0 +1,7 @@
+milestone,scope,status,evidence
+M1,"Baseline, hardware bottlenecks, amortised storage, fingerprints & batch model selection",PASS,"results/hardware_benchmark.csv, results/amortized.csv, results/fingerprints.csv, results/optimization.csv, results/batch_benchmark.csv"
+M2,"Fenwick/LazySeg, Persistent snapshots, Suffix Array/Automaton, HLD/Link-Cut & Mo/Sqrt",PASS,"results/range_benchmark.csv, results/persistence_benchmark.csv, results/suffix_benchmark.csv, results/automaton_benchmark.csv"
+M3,"Bloom/Scalable/Counting/Cuckoo, HLL, CMS, t-digest, MinHash LSH/SimHash & Heavy Hitters",PASS,results/advanced_benchmark.csv and data/duplicate_labels.csv
+M4,"Exhaustive vectors, 5 metrics, LSH, KD/Ball limits, HNSW/NSG/DiskANN, IVF/PQ/OPQ/RQ & Prefilter",PASS,results/vector_benchmark.csv and prefilter vs postfilter checks
+M5,"Bounded single-pass stream, sliding windows, reservoir, FM/WindowedHLL, CMS joins, LRU/Belady & drift",PASS,results/streaming_benchmark.csv and 618-event replay
+M6,"Inverted index/BM25, Hybrid RRF, Reranker, Version cache, Sharded failover & Held-out MRR/NDCG",PASS,"results/final_evaluation.csv, results/final_acceptance.csv"

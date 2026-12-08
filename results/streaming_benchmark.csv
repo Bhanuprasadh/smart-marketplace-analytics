@@ -1,0 +1,4 @@
+stream_length,analytics_state_bytes,window_retained,duplicates_removed,late_events,lifetime_unique_hll,drift_detected
+100,17136,99,1,0,70,False
+300,20320,297,3,0,130,False
+618,20408,312,5,1,142,True

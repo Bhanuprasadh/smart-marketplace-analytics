@@ -1,0 +1,25 @@
+query,method,mrr,ndcg
+lightweight laptop for programming,lexical,1.0,1.0
+lightweight laptop for programming,dense,1.0,0.428571
+lightweight laptop for programming,hybrid_rrf,1.0,0.682915
+lightweight laptop for programming,reranked,1.0,1.0
+notebook computer,lexical,0.0,0.0
+notebook computer,dense,1.0,1.0
+notebook computer,hybrid_rrf,1.0,1.0
+notebook computer,reranked,1.0,1.0
+LP-101,lexical,1.0,1.0
+LP-101,dense,0.0,0.0
+LP-101,hybrid_rrf,1.0,1.0
+LP-101,reranked,1.0,1.0
+5g smartphone,lexical,1.0,1.0
+5g smartphone,dense,1.0,1.0
+5g smartphone,hybrid_rrf,1.0,1.0
+5g smartphone,reranked,1.0,1.0
+ergonomic desk seat with lumbar support,lexical,1.0,1.0
+ergonomic desk seat with lumbar support,dense,1.0,1.0
+ergonomic desk seat with lumbar support,hybrid_rrf,1.0,1.0
+ergonomic desk seat with lumbar support,reranked,1.0,1.0
+usb-c hub,lexical,1.0,1.0
+usb-c hub,dense,1.0,1.0
+usb-c hub,hybrid_rrf,1.0,1.0
+usb-c hub,reranked,1.0,1.0

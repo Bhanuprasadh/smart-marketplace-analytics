@@ -1,0 +1,4 @@
+size,elapsed_ms,bloom_fp_rate,hll_estimate,hll_rel_error,cms_estimate,tdigest_p95
+100,0.6769,0.015,50,0.0,100,94.0
+1000,6.7454,0.005,510,0.02,1000,949.0
+10000,766.9214,0.01,5097,0.0194,10000,9491.5

@@ -1,0 +1,37 @@
+session,topic,status
+1,Computational models and baseline,implemented
+2,Hardware performance bottlenecks,measured/supplied trace
+3,Amortised dynamic storage,implemented
+4,Hash fingerprints,implemented
+5,Profiling-driven optimisation,measured
+6,Computational-model selection,milestone report
+7,Fenwick and lazy segment trees,implemented
+8,Persistent catalogue snapshots,implemented
+9,Suffix arrays and LCP,implemented
+10,Suffix automata,implemented
+11,Category HLD and Link-Cut forest,implemented
+12,Mo and square-root/sorted-block queries,implemented
+13,"Bloom, Scalable, Counting & Cuckoo filters",implemented
+14,HyperLogLog,implemented
+15,Count-Min Sketch,implemented
+16,t-digest percentiles,implemented
+17,MinHash LSH and SimHash duplicates,implemented
+18,Misra-Gries and Space-Saving heavy hitters,implemented
+19,Exhaustive vector retrieval,implemented
+20,"Distance metrics, RP-LSH & p-stable LSH",implemented
+21,KD/Ball tree pruning limits,implemented
+22,"HNSW, NSG trace & DiskANN trace",implemented/supplied trace
+23,"IVF, PQ, OPQ & Residual Quantizer",implemented
+24,Vector service prefilter vs postfilter,implemented
+25,Streaming bounded state,implemented
+26,Sliding windows and reservoir sampling,implemented
+27,Flajolet-Martin and Windowed HLL,implemented
+28,CMS joins and HLL/MinHash set overlap,implemented
+29,"LRU, Belady optimal & concept drift",implemented
+30,Replay pipeline integration,implemented
+31,"Inverted index, skip pointers, gap codec & SkipList",implemented
+32,BM25 ranking & query normalization,implemented
+33,Hybrid RRF,implemented
+34,Reranking and version-aware cache,implemented
+35,"Shard merge, failover, MRR/NDCG & A/B design",implemented
+36,Integrated M6 demonstration,implemented

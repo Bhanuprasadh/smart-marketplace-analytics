@@ -1,21 +1,21 @@
 id,title,description,category,price,stock,version
-1,Laptop 1,Quality laptop for everyday use,Electronics/Laptops,93810,3,1
-2,Phone 2,Quality phone for everyday use,Electronics/Phones,13278,8,1
-3,Accessory 3,Quality accessory for everyday use,Electronics/Accessories,42098,7,1
-4,Chair 4,Quality chair for everyday use,Home/Furniture,28289,3,1
-5,Laptop 5,Quality laptop for everyday use,Electronics/Laptops,98696,17,1
-6,Phone 6,Quality phone for everyday use,Electronics/Phones,21395,18,1
-7,Accessory 7,Quality accessory for everyday use,Electronics/Accessories,65302,1,1
-8,Chair 8,Quality chair for everyday use,Home/Furniture,13905,2,1
-9,Laptop 9,Quality laptop for everyday use,Electronics/Laptops,38657,7,1
-10,Phone 10,Quality phone for everyday use,Electronics/Phones,76237,19,1
-11,Accessory 11,Quality accessory for everyday use,Electronics/Accessories,13478,17,1
-12,Chair 12,Quality chair for everyday use,Home/Furniture,36062,20,1
-13,Laptop 13,Quality laptop for everyday use,Electronics/Laptops,81426,13,1
-14,Phone 14,Quality phone for everyday use,Electronics/Phones,38893,14,1
-15,Accessory 15,Quality accessory for everyday use,Electronics/Accessories,87236,8,1
-16,Chair 16,Quality chair for everyday use,Home/Furniture,10851,5,1
-17,Laptop 17,Quality laptop for everyday use,Electronics/Laptops,65392,10,1
-18,Phone 18,Quality phone for everyday use,Electronics/Phones,46421,4,1
-19,Accessory 19,Quality accessory for everyday use,Electronics/Accessories,38221,10,1
-20,Chair 20,Quality chair for everyday use,Home/Furniture,23396,2,1
+1,AeroDev 14,"Lightweight laptop for programming with 16GB RAM and NVMe SSD, model LP-101",Electronics/Laptops,54990,5,1
+2,Compact 5G Smartphone 2,"Lightweight smartphone with OLED screen, dual SIM and fast charging, model PH-102",Electronics/Phones,26592,8,1
+3,Mechanical Keyboard Kit 3,"Compact wireless mechanical keyboard and precision mouse accessory, model AC-103",Electronics/Accessories,2319,8,1
+4,Ergonomic Mesh Chair 4,"Breathable mesh office chair with adjustable lumbar support for coding, model CH-104",Home/Furniture,24049,7,1
+5,Developer ProBook 5,"Slim portable laptop built for coding, compiling and travel battery life, model LP-105",Electronics/Laptops,40572,3,1
+6,Camera Flagship 6,"Pro photography phone with optical zoom and 256GB storage, model PH-106",Electronics/Phones,23395,18,1
+7,USB-C Docking Hub 7,"Multiport USB-C hub with HDMI, ethernet and 100W power delivery, model AC-107",Electronics/Accessories,15325,1,1
+8,Executive Study Chair 8,"Padded high-back desk chair with tilt lock and armrests, model CH-108",Home/Furniture,9952,2,1
+9,Creator Studio 9,"High-performance laptop with dedicated GPU and colour-accurate screen, model LP-109",Electronics/Laptops,76328,7,1
+10,Battery Endurance 10,"Long-lasting mobile phone with 6000mAh battery for travel, model PH-110",Electronics/Phones,15478,17,1
+11,Laptop Sleeve Stand 11,"Foldable aluminium laptop stand and padded travel sleeve, model AC-111",Electronics/Accessories,8015,20,1
+12,Compact Task Stool 12,"Space-saving home study chair with smooth rolling casters, model CH-112",Home/Furniture,35493,7,1
+13,Campus Essential 13,"Budget everyday laptop for notes, browser research and office suite, model LP-113",Electronics/Laptops,42719,18,1
+14,Budget Daily Phone 14,"Reliable entry smartphone for messaging, UPI and daily calls, model PH-114",Electronics/Phones,48463,3,1
+15,Noise Cancelling Headset 15,"Bluetooth headset with clear mic for remote developer calls, model AC-115",Electronics/Accessories,6731,13,1
+16,Ergonomic Mesh Chair 16,"Breathable mesh office chair with adjustable lumbar support for coding, model CH-116",Home/Furniture,30298,8,1
+17,Workstation Heavy 17,"Desktop replacement laptop with dual fans and workstation graphics, model LP-117",Electronics/Laptops,72189,6,1
+18,Compact 5G Smartphone 18,"Lightweight smartphone with OLED screen, dual SIM and fast charging, model PH-118",Electronics/Phones,56118,3,1
+19,Mechanical Keyboard Kit 19,"Compact wireless mechanical keyboard and precision mouse accessory, model AC-119",Electronics/Accessories,4539,12,1
+20,Executive Study Chair 20,"Padded high-back desk chair with tilt lock and armrests, model CH-120",Home/Furniture,14338,11,1

@@ -1,4 +1,4 @@
-size,text_length,queries,suffix_count,max_lcp,build_ms,baseline_ms,indexed_ms,speedup,end_to_end_speedup,correctness
-20,1311,100,1311,32,3.82475,0.260605,0.383916,0.68,0.06,True
-1000,65994,100,65994,52,219.463125,11.624667,4.085792,2.85,0.05,True
-5000,330183,100,330183,59,1380.0395,56.208105,20.313042,2.77,0.04,True
+size,build_ms,suffix_query_ms,naive_query_ms,speedup,text_length
+20,4.4741,0.0473,0.0139,0.29,1560
+200,48.1589,0.1924,0.1168,0.61,15509
+1000,265.0362,0.7565,0.5176,0.68,77679
